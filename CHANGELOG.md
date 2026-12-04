@@ -3,6 +3,12 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.17](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.17) — 2026-12-04
+
+
+### ♻️ Refactor
+
+- Follow the rename of pi-dispatcher to pi-junior ([`2971e4e`](https://github.com/sorinirimies/pi-read-guard/commit/2971e4ec28dcd516f088c8836778ecb663a665eb))
 ## [0.1.16](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.16) — 2026-12-04
 
 
