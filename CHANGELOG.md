@@ -3,6 +3,37 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.15](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.15) — 2026-12-04
+
+
+### 🐛 Fixes
+
+- **ci:** Override vulnerable transitive deps for security audit ([`154ff04`](https://github.com/sorinirimies/pi-read-guard/commit/154ff04c8e8cb989d0b7ecd2a820e7592995e853))
+
+### 🔧 Build & CI
+
+- **deps:** Bump Gitea workflow actions ([`fef061c`](https://github.com/sorinirimies/pi-read-guard/commit/fef061c24e33e0a58771ee65e6d84914c34986d7))
+- **deps:** Bump hustcer/setup-nu from 3.29 to 3.30 (#10) ([`63cb6c0`](https://github.com/sorinirimies/pi-read-guard/commit/63cb6c0be6e76735337b0aa2d49b279a7cac2876))
+- **deps:** Bump Gitea workflow actions ([`72fa0b7`](https://github.com/sorinirimies/pi-read-guard/commit/72fa0b77516b540a689f0978892d70c19c979a4a))
+- **deps:** Bump taiki-e/install-action from 2.88.1 to 2.90.6 (#12) ([`a69d47c`](https://github.com/sorinirimies/pi-read-guard/commit/a69d47cd4d298ba70d0d1d45cec2654ce0419c3c))
+- **deps:** Bump Gitea workflow actions ([`ca35303`](https://github.com/sorinirimies/pi-read-guard/commit/ca3530371e3b362ae98773aaaf38d5ed35fba946))
+- **deps:** Open an issue when the nightly fails; fix header comment ([`1a6e1d0`](https://github.com/sorinirimies/pi-read-guard/commit/1a6e1d048050a27cb69abbcaf46b3d55828c61c6))
+- **deps:** Move the nightly failure notice into scripts/ci/notify_failure.nu ([`3efe9ed`](https://github.com/sorinirimies/pi-read-guard/commit/3efe9ed05bdfe5b94fc4b92a6234537e4218482a))
+- **deps:** Bump taiki-e/install-action from 2.90.6 to 2.90.11 (#14) ([`8921184`](https://github.com/sorinirimies/pi-read-guard/commit/8921184d615324fe0e19cbc2aac951756791dd86))
+- **deps:** Bump Gitea workflow actions ([`a4c65c8`](https://github.com/sorinirimies/pi-read-guard/commit/a4c65c87f92516e307b820553157ae77979290a7))
+
+### 🧹 Chores
+
+- Nightly dev-tooling lockfile update 2026-11-10 (not released) ([`c79eabc`](https://github.com/sorinirimies/pi-read-guard/commit/c79eabcaf4ec8823da565c0b9d04b0e9dbebdec2))
+- Nightly dev-tooling lockfile update 2026-11-11 (not released) ([`500e0fd`](https://github.com/sorinirimies/pi-read-guard/commit/500e0fde217bda2066d4dd8973c893733955e6d6))
+- Nightly dev-tooling lockfile update 2026-11-12 (not released) ([`56e738d`](https://github.com/sorinirimies/pi-read-guard/commit/56e738d85b9af545336537f84a9eee0a21c39e2a))
+- Nightly dev-tooling lockfile update 2026-11-13 (not released) ([`5a001b3`](https://github.com/sorinirimies/pi-read-guard/commit/5a001b37c3b55b46d889af52ca5f1de536450196))
+- Nightly dev-tooling lockfile update 2026-11-17 (not released) ([`0d5c7bd`](https://github.com/sorinirimies/pi-read-guard/commit/0d5c7bda7f9b489bec019ad2989bd54d073b7dad))
+- Nightly dev-tooling lockfile update 2026-11-18 (not released) ([`5218e8e`](https://github.com/sorinirimies/pi-read-guard/commit/5218e8ecbdf4b01e9bf0264e5e9e811d1fb12ab5))
+- Nightly dev-tooling lockfile update 2026-11-20 (not released) ([`a3bcb31`](https://github.com/sorinirimies/pi-read-guard/commit/a3bcb3123e07adaa15ef19dabf13d45bc00ae429))
+- Nightly dev-tooling lockfile update 2026-11-21 (not released) ([`94d4e06`](https://github.com/sorinirimies/pi-read-guard/commit/94d4e06ea8d3371820c1e23c522103dcaa8e1d5c))
+- Nightly dev-tooling lockfile update 2026-11-22 (not released) ([`381c5cd`](https://github.com/sorinirimies/pi-read-guard/commit/381c5cdbbc242bcbdd4a8e066e8eb62739a5c18d))
+- Nightly dev-tooling lockfile update 2026-11-24 (not released) ([`33eaa4f`](https://github.com/sorinirimies/pi-read-guard/commit/33eaa4f925a825457bb6130318ca090aba60ab34))
 ## [0.1.14](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.14) — 2026-11-09
 
 
