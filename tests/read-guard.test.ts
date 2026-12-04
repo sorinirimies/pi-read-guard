@@ -128,7 +128,7 @@ describe("pi-read-guard", () => {
 	});
 });
 
-describe("pi-read-guard with pi-dispatcher", () => {
+describe("pi-read-guard with pi-junior", () => {
 	it("hasBulkRead is true only when the tool is active, and never throws", () => {
 		expect(hasBulkRead({ getActiveTools: () => ["read", "bulk_read"] })).toBe(true);
 		expect(hasBulkRead({ getActiveTools: () => ["read"] })).toBe(false);
@@ -146,7 +146,7 @@ describe("pi-read-guard with pi-dispatcher", () => {
 		expect(without).toContain("Do not read large files entirely");
 	});
 
-	it("a real block mentions bulk_read when pi-dispatcher is loaded", async () => {
+	it("a real block mentions bulk_read when pi-junior is loaded", async () => {
 		const dir = mkdtempSync(join(tmpdir(), "pi-read-guard-bulk-"));
 		writeFileSync(join(dir, "big.txt"), Array.from({ length: 300 }, (_, i) => `l${i}`).join("\n"));
 		const handlers: Record<string, Function> = {};

@@ -49,9 +49,9 @@ Recorded from a real pi with only this plugin loaded; a small scripted mock mode
 
 ![/read-guard status, off, on and allow](examples/vhs/generated/commands.gif)
 
-## With pi-dispatcher
+## With pi-junior
 
-When [pi-dispatcher](https://github.com/sorinirimies/pi-dispatcher) is installed (its `bulk_read` tool is active), the block message also tells the agent to call `bulk_read`: a cheaper worker model reads the file and only its answer enters the context. Reading a slice with `offset`/`limit` is still the way to prepare an edit. Without it the message is unchanged.
+When [pi-junior](https://github.com/sorinirimies/pi-junior) is installed (its `bulk_read` tool is active), the block message also tells the agent to call `bulk_read`: a cheaper worker model reads the file and only its answer enters the context. Reading a slice with `offset`/`limit` is still the way to prepare an edit. Without it the message is unchanged.
 
 ## Commands
 

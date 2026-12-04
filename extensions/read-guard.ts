@@ -163,7 +163,7 @@ export function resolveReadTarget(raw: string, cwd: string): string {
 }
 
 /**
- * Is pi-dispatcher's `bulk_read` tool active? Then the block message points to it too, so the two plugins never give
+ * Is pi-junior's `bulk_read` tool active? Then the block message points to it too, so the two plugins never give
  * conflicting advice: a cheaper worker model reads the file and only its answer enters the context.
  */
 export function hasBulkRead(pi: { getActiveTools?: () => string[] }): boolean {
