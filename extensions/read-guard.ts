@@ -162,6 +162,30 @@ export function resolveReadTarget(raw: string, cwd: string): string {
 	return resolved;
 }
 
+/**
+ * Is pi-dispatcher's `bulk_read` tool active? Then the block message points to it too, so the two plugins never give
+ * conflicting advice: a cheaper worker model reads the file and only its answer enters the context.
+ */
+export function hasBulkRead(pi: { getActiveTools?: () => string[] }): boolean {
+	try {
+		return pi.getActiveTools?.().includes("bulk_read") === true;
+	} catch {
+		return false;
+	}
+}
+
+export function blockReason(raw: string, size: string, maxReadLines: number, bulkRead: boolean): string {
+	const advice = bulkRead
+		? "To understand or summarise it, call `bulk_read` (a cheaper worker model reads it and only its answer comes back). To edit it, use `read` with offset and limit (e.g. limit=100), "
+		: "Do not read large files entirely. Use `read` with offset and limit (e.g. limit=100), ";
+	return (
+		`"${raw}" has ${size} (exceeds maxReadLines=${maxReadLines}). ` +
+		advice +
+		"or use `rg` / `codegraph_search` to locate relevant sections first. " +
+		`To read the full file, ask the user to run /read-guard allow ${raw}.`
+	);
+}
+
 export default function readGuard(pi: ExtensionAPI) {
 	let config: Config = { ...DEFAULTS };
 	let enabled = true;
@@ -206,11 +230,7 @@ export default function readGuard(pi: ExtensionAPI) {
 		if (ctx.hasUI) ctx.ui.notify(`read-guard: blocked full read of ${raw} (${size})`, "warning");
 		return {
 			block: true as const,
-			reason:
-				`"${raw}" has ${size} (exceeds maxReadLines=${config.maxReadLines}). ` +
-				`Do not read large files entirely. Use \`read\` with offset and limit (e.g. limit=100), ` +
-				`or use \`rg\` / \`codegraph_search\` to locate relevant sections first. ` +
-				`To read the full file, ask the user to run /read-guard allow ${raw}.`,
+			reason: blockReason(raw, size, config.maxReadLines, hasBulkRead(pi)),
 		};
 	};
 

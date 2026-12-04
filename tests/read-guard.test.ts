@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "bun:test";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import readGuard from "../extensions/read-guard.ts";
+import readGuard, { blockReason, hasBulkRead } from "../extensions/read-guard.ts";
 
 describe("pi-read-guard", () => {
 	let testDir: string;
@@ -125,5 +125,36 @@ describe("pi-read-guard", () => {
 		);
 		expect(res).toBeDefined();
 		expect(res?.block).toBe(true);
+	});
+});
+
+describe("pi-read-guard with pi-dispatcher", () => {
+	it("hasBulkRead is true only when the tool is active, and never throws", () => {
+		expect(hasBulkRead({ getActiveTools: () => ["read", "bulk_read"] })).toBe(true);
+		expect(hasBulkRead({ getActiveTools: () => ["read"] })).toBe(false);
+		expect(hasBulkRead({})).toBe(false);
+		expect(hasBulkRead({ getActiveTools: () => { throw new Error("x"); } })).toBe(false);
+	});
+
+	it("the block reason points to bulk_read when it exists, and still names the slice and the escape hatch", () => {
+		const withTool = blockReason("a.ts", "300 lines", 200, true);
+		expect(withTool).toContain("bulk_read");
+		expect(withTool).toContain("offset and limit");
+		expect(withTool).toContain("/read-guard allow a.ts");
+		const without = blockReason("a.ts", "300 lines", 200, false);
+		expect(without).not.toContain("bulk_read");
+		expect(without).toContain("Do not read large files entirely");
+	});
+
+	it("a real block mentions bulk_read when pi-dispatcher is loaded", async () => {
+		const dir = mkdtempSync(join(tmpdir(), "pi-read-guard-bulk-"));
+		writeFileSync(join(dir, "big.txt"), Array.from({ length: 300 }, (_, i) => `l${i}`).join("\n"));
+		const handlers: Record<string, Function> = {};
+		readGuard({ on: (e: string, h: Function) => (handlers[e] = h), registerCommand: () => {}, getActiveTools: () => ["read", "bulk_read"] } as any);
+		await handlers.session_start!();
+		const res = await handlers.tool_call!({ toolName: "read", input: { path: "big.txt" } }, { cwd: dir, hasUI: false, ui: { notify() {} } });
+		expect(res.block).toBe(true);
+		expect(res.reason).toContain("bulk_read");
+		rmSync(dir, { recursive: true, force: true });
 	});
 });
