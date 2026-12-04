@@ -3,6 +3,12 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.16](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.16) — 2026-12-04
+
+
+### ✨ Features
+
+- Point the block message to pi-dispatcher's bulk_read when it is active ([`f73e228`](https://github.com/sorinirimies/pi-read-guard/commit/f73e228067730d9029e97fa39c5c1bde56294b46))
 ## [0.1.15](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.15) — 2026-12-04
 
 
