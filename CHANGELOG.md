@@ -3,6 +3,30 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.18](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.18) — 2026-12-22
+
+
+### 🐛 Fixes
+
+- **ci:** Override vulnerable semver dependency ([`1e6b430`](https://github.com/sorinirimies/pi-read-guard/commit/1e6b430fa5b35806eecee19822b990baa468ecf5))
+
+### 🔧 Build & CI
+
+- Run macOS nightly in macos.yml, not on every push ([`8ac15f1`](https://github.com/sorinirimies/pi-read-guard/commit/8ac15f18ea665659a1e7c4c35a2bf6e0c1b412d0))
+- Mirror the default branch and tags to Codeberg ([`900abec`](https://github.com/sorinirimies/pi-read-guard/commit/900abec7877cfc9a586db4790d3c9c6dbe5a0149))
+- Skip the Git LFS pre-push check when mirroring to Codeberg ([`1c7602b`](https://github.com/sorinirimies/pi-read-guard/commit/1c7602b7f0b29ce0910e0ce03cadd6d9e932ec32))
+- **deps:** Bump Gitea workflow actions ([`f80e97b`](https://github.com/sorinirimies/pi-read-guard/commit/f80e97b5ba2dda93c7a942606da4ca858cc86e5e))
+- Move Codeberg mirror push into a tested nu script ([`e2d1ff6`](https://github.com/sorinirimies/pi-read-guard/commit/e2d1ff6d863d453174010891c8ae7ab73eb283a3))
+- **deps:** Bump taiki-e/install-action from 2.90.11 to 2.90.17 (#16) ([`c7c66d7`](https://github.com/sorinirimies/pi-read-guard/commit/c7c66d7c13b2494d27c8877df6bc02f7db5c2cc3))
+- **deps:** Bump taiki-e/install-action from 2.90.17 to 2.90.19 (#17) ([`35b60b0`](https://github.com/sorinirimies/pi-read-guard/commit/35b60b0040774ce280fe8b6672a010689a15b8a6))
+- **deps:** Bump Gitea workflow actions ([`33d0eee`](https://github.com/sorinirimies/pi-read-guard/commit/33d0eeeed0572f3a9ef3da2fb29e4cb57f52aa0b))
+- **deps:** Bump taiki-e/install-action from 2.90.19 to 2.91.3 (#18) ([`19be61a`](https://github.com/sorinirimies/pi-read-guard/commit/19be61a99fa8c4207092985c411c00cd4b9a48ac))
+- **deps:** Bump Gitea workflow actions ([`5c6da6e`](https://github.com/sorinirimies/pi-read-guard/commit/5c6da6eaf0f48f333367312eaf2bcb06d90958d7))
+- **deps:** Bump actions/setup-node from 7.1.0 to 7.2.0 (#15) ([`422a7f9`](https://github.com/sorinirimies/pi-read-guard/commit/422a7f97510d07d0edf2f61552a93294b85cafcf))
+
+### 🧹 Chores
+
+- **license:** Dual license under MIT OR Apache-2.0 ([`0da3997`](https://github.com/sorinirimies/pi-read-guard/commit/0da3997484040d39d17c9d2bb7f074a99add2a62))
 ## [0.1.17](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.17) — 2026-12-04
 
 
