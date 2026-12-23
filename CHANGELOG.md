@@ -3,6 +3,12 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.19](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.19) — 2026-12-23
+
+
+### 🐛 Fixes
+
+- **ci:** Reject stale dependency update artifacts ([`0222069`](https://github.com/sorinirimies/pi-read-guard/commit/0222069ee9de9ab5f74ca0c4e1648fb544135899))
 ## [0.1.18](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.18) — 2026-12-22
 
 
