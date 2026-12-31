@@ -24,6 +24,7 @@
     "LICENSE-APACHE"
   ],
   "pi": {
+    "messages": "read-only",
     "extensions": [
       "./extensions/read-guard.ts"
     ]
