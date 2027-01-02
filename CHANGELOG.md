@@ -3,6 +3,17 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.20](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.20) — 2027-01-02
+
+
+### 🐛 Fixes
+
+- **deps:** Override minimatch to patched 11.0.33, update within ranges ([`a476d5d`](https://github.com/sorinirimies/pi-read-guard/commit/a476d5d6d26cdb72637b420d9cf3529aff0b9582))
+
+### 🔧 Build & CI
+
+- **deps:** Bump taiki-e/install-action from 2.91.3 to 2.91.8 (#19) ([`4309bd4`](https://github.com/sorinirimies/pi-read-guard/commit/4309bd460aaceb7a270a4a784001484558e69832))
+- **deps:** Bump Gitea workflow actions ([`54c1a39`](https://github.com/sorinirimies/pi-read-guard/commit/54c1a393bf4efd84e0c42a71a84aab1b107f5e21))
 ## [0.1.19](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.19) — 2026-12-23
 
 
