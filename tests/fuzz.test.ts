@@ -10,7 +10,7 @@ import { afterAll, describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
-import { countLinesCapped, matchesIgnore, resolveToolPath, isBinary, resolveReadTarget } from "../extensions/read-guard.ts";
+import { countLinesCapped, matchesIgnore, pathSpellings, possibleTargets, isBinary } from "../extensions/read-guard.ts";
 
 const KEYS: string[] = [];
 const ITERS = Number(process.env.FUZZ_ITERS ?? 400);
@@ -123,15 +123,28 @@ describe("fuzz: ignore patterns", () => {
 });
 
 describe("fuzz: path resolution", () => {
-	fuzz("resolveToolPath always gives an absolute path, and resolving it again changes nothing", (g) => {
-		const once = resolveToolPath(path(g), "/work/project", "/home/me");
-		expect(isAbsolute(once)).toBe(true);
-		expect(resolveToolPath(once, "/elsewhere", "/home/other")).toBe(once);
+	// On POSIX an absolute path is its own only reading: the guard must not invent a second one for it,
+	// or it would block a file the model named exactly. (On Windows `/x` also means `X:\\`, so pi itself
+	// rewrites it; that case is covered by the explicit path tests.)
+	fuzz("possibleTargets of a POSIX absolute path keeps that path first", (g) => {
+		const platform = g.pick(["linux", "darwin"]);
+		const [first] = possibleTargets(path(g), "/work/project", "/home/me", platform);
+		expect(isAbsolute(first.path)).toBe(true);
+		const again = possibleTargets(first.path, "/elsewhere", "/home/other", platform);
+		expect(again[0].path).toBe(first.path);
 	});
 
-	// Windows shell paths (`/c/x`) only mean a drive on Windows, so on other hosts just survive them.
-	fuzz("resolveToolPath never throws for any platform's spelling", (g) => {
-		expect(typeof resolveToolPath(path(g), "/work/project", "/home/me", g.pick(["linux", "darwin", "win32"]))).toBe("string");
+	// The guard asks for every reading the two pi generations may take, on every tool call: it must
+	// survive any spelling, keep giving absolute paths, and always include the pre-1.11 reading.
+	fuzz("possibleTargets never throws, gives absolute paths, and starts with the path as written", (g) => {
+		const input = path(g);
+		const platform = g.pick(["linux", "darwin", "win32"]);
+		const targets = possibleTargets(input, "/work/project", "/home/me", platform);
+		expect(targets.length).toBeGreaterThan(0);
+		for (const t of targets) expect(isAbsolute(t.path)).toBe(true);
+		expect(new Set(targets.map((t) => t.path)).size).toBe(targets.length);
+		// The path as written is the first reading; every spelling the two generations may use is enumerated.
+		expect(targets[0].spelling).toBe(pathSpellings(input)[0]);
 	});
 });
 
@@ -167,17 +180,6 @@ describe("fuzz: files", () => {
 			writeFileSync(file, bytes);
 			const imageOrPdf = [".png", ".pdf"].includes(ext.toLowerCase());
 			expect(await isBinary(file)).toBe(imageOrPdf || (nulAt >= 0 && nulAt < 8192));
-		},
-		runs,
-	);
-
-	// UNC paths (\\host\share, file://host/) make Windows ask the network: seconds per lookup.
-	fuzz(
-		"resolveReadTarget never throws and gives an absolute path",
-		(g) => {
-			const p = path(g);
-			if (/^(\\\\|\/\/)/.test(resolveToolPath(p, dir))) return;
-			expect(isAbsolute(resolveReadTarget(p, dir))).toBe(true);
 		},
 		runs,
 	);

@@ -18,6 +18,7 @@ Enforcement lives in a `tool_call` hook, so it adds **zero tokens to the system 
 - `read` on any file with more than `maxReadLines` (default 200) without `offset` or `limit` is **blocked**.
 - **Images, PDFs and any binary file are never blocked** (a NUL byte in the first 8 KB, or an image/PDF extension): their newline bytes are noise, and blocking them would break screenshots.
 - The model is steered to read a slice with `offset`/`limit`, or to search first (`rg`, `codegraph_search`).
+- **Every reading of the path is guarded, on both pi generations.** A leading `@` meant "the file after it" up to pi 1.10 and is literal from 1.11 on, and a model types `@x` for both; the guard cannot see which pi is running it, so it resolves every reading (`@x` and `x`, the Unicode-space-folded form, `~`, `file://`, Windows shell paths, and the macOS filename variants) and blocks if **any** of them is a large text file. See [False blocks](#false-blocks).
 
 ## Install
 
@@ -57,7 +58,7 @@ When [pi-junior](https://github.com/sorinirimies/pi-junior) is installed (its `b
 
 - `/read-guard`: status and block count
 - `/read-guard off` / `on`: disable / enable for this session
-- `/read-guard allow <path>`: allow one full read of `<path>` this session
+- `/read-guard allow <path>`: allow full reads of `<path>` for the rest of the session, in this directory. When that spelling names **one** file it covers every spelling of it (`allow @x`, then a plain `x` reads fine); when it names **several** distinct files (a literal `@x` next to `x`, an ascii `d'ecran` next to a curly `d’ecran`), it covers only the spelling you typed — the guard cannot know which file you meant, so it never hands out the others. A file created after the grant is not covered until you allow it.
 
 ## Config (optional)
 
@@ -67,10 +68,40 @@ When [pi-junior](https://github.com/sorinirimies/pi-junior) is installed (its `b
 { "maxReadLines": 200, "ignore": ["*.md", "*.json"] }
 ```
 
+## False blocks
+
+Guarding every reading costs one false block, and it is deliberate: the guard blocks when **any** reading of
+the spelling is a large text file, because one of them is what the host reads.
+
+- `@notes.md` is a 3-line file and `notes.md` next to it is 900 lines. Under pi 1.11+ `read("@notes.md")`
+  opens the 3-line file, and the guard still blocks it, naming the file that is large:
+  `"@notes.md" (that is …/notes.md) has 900 lines`.
+- `screens/x.png` is 40 lines of text but `screens/@x.png` is an image: reading `@x.png` is blocked, because
+  the other reading is a large text file.
+
+Unblocking is per spelling and per candidate: `ignore` patterns are judged on each candidate, so ignoring `notes.md` does not
+exempt `@notes.md`, a binary candidate never exempts a text one, and a file that cannot be read here does not
+exempt the others. A `/read-guard allow` grant is bound to the directory it was made in and to the files it
+approved, which has three consequences:
+
+- **One file named → any spelling of it.** `/read-guard allow @x`, when only `x` exists, approves `x`, so a later
+  plain `x` read is fine too.
+- **Several files named → that spelling only.** `/read-guard allow @notes.md` with both `@notes.md` and `notes.md`
+  present approves the spelling, not a file: a later plain `notes.md` read stays blocked, because it is a
+  different file the same spelling merely *might* have meant. The confirmation says `ambiguous (N files)`.
+- **A file created after the grant is never covered.** Approving `Capture d'ecran.txt` while it is the only file
+  approves that file; if a curly `Capture d’ecran.txt` appears later, reads that could reach it are blocked until
+  the spelling is allowed again (with both files present that grant is then spelling-scoped). Allowing a path
+  that does not exist yet is still possible: the confirmation says `does not exist yet`, and the name is allowed
+  once it appears — for that spelling, since there was no file to narrow it.
+
+If the block is the false one, run `/read-guard allow <the spelling the agent used>`: that grants exactly that
+spelling's readings, in that directory, for the rest of the session.
+
 ## Security notes
 
 - **A token saver, not a sandbox.** It guards pi's `read` tool. An agent can still read files through `bash` (`cat`); the guard keeps accidental full-file reads out of your context, nothing more.
-- **Same path as the tool.** Paths are resolved exactly like pi's own `read` (`@file`, `~/file`, `file://`, Unicode spaces, Windows shell paths, and the macOS filename variants it falls back to), so those spellings can't slip past it. A contract test compares it with pi's real `resolveToCwd`.
+- **Every reading the tool may take.** Paths are resolved the way both pi generations resolve them: `@file`, `~/file`, Unicode spaces (literal from 1.11 on, folded before), Windows shell paths, and the macOS filename variants `read` falls back to (narrow no-break space before AM/PM, NFD, curly quotes). `file://` URLs are followed the way pi 1.12 re-encodes them: every path segment is decoded, varied and written back percent-encoded, so `file:///tmp/one%C2%A0two.txt` also names `one two.txt`. A plugin cannot tell which pi version runs it — `import.meta.resolve` finds the *plugin's* copy — so the guard resolves all of them and blocks if any is large. Contract tests compare the guard's candidates with pi's real `resolveToCwd` and `readCandidates` (including encoded URL spellings), and with pi < 1.11's strip-and-fold resolution.
 - **Fails open.** pi blocks a tool when a `tool_call` handler throws, so any unexpected error here means "allow".
 - **Constant memory.** Line counts are streamed (64 KB chunks, early exit), never the whole file.
 - No network access, no shell commands, **zero runtime dependencies**.
