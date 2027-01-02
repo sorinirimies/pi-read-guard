@@ -3,6 +3,12 @@
 Generated from [Conventional Commits](https://www.conventionalcommits.org) by
 [git-cliff](https://git-cliff.org). Do not edit by hand.
 
+## [0.1.21](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.21) — 2027-01-02
+
+
+### 🐛 Fixes
+
+- Guard every reading of a pi read path on both host generations ([`f47368d`](https://github.com/sorinirimies/pi-read-guard/commit/f47368d077c3e284ac1915fb5602910fe52d6cde))
 ## [0.1.20](https://github.com/sorinirimies/pi-read-guard/releases/tag/v0.1.20) — 2027-01-02
 
 
